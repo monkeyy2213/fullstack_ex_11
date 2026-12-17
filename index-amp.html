@@ -1,0 +1,1028 @@
+<!doctype html>
+<html amp lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+<title>Take – the picture perfect photo app</title>
+<meta name="description" content="Take is a web based photo app with team login, great support and plans for every photographer. Start something new and make every picture perfect.">
+<link rel="canonical" href="index.html">
+<style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+<script async src="https://cdn.ampproject.org/v0.js"></script>
+<script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
+<style amp-custom>
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300;
+  src: url("fonts/open-sans-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400;
+  src: url("fonts/open-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  src: url("fonts/open-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 800;
+  src: url("fonts/open-sans-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 900;
+  src: url("fonts/merriweather-latin-900-italic.woff2") format("woff2");
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #fff;
+  color: #959595;
+  font: 14px/24px "Open Sans", Arial, Helvetica, sans-serif;
+}
+amp-img {
+  vertical-align: middle;
+}
+p {
+  margin: 0 0 24px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+.title {
+  margin: 0 0 54px;
+  color: #222626;
+  font-size: 35px;
+  font-weight: 300;
+  line-height: 42px;
+}
+.title--light {
+  color: #fff;
+}
+.subtitle {
+  margin: 0 0 16px;
+  color: #67676d;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.more {
+  display: inline-block;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  transition: opacity 0.2s;
+}
+.more:hover,
+.more:focus {
+  opacity: 0.75;
+}
+.more__arrow {
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  margin-left: 15px;
+  background: url("img/arrow.svg") no-repeat center;
+  vertical-align: middle;
+  position: relative;
+  top: 1px;
+}
+.side-label {
+  position: absolute;
+  left: 68px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.side-label__muted {
+  display: inline-block;
+  margin-bottom: 13px;
+  font-weight: 300;
+  opacity: 0.6;
+}
+.side-label--light {
+  color: #fff;
+}
+.side-label--grey {
+  color: #b8b8b8;
+}
+@media (max-width: 1299px) {
+  .side-label {
+    display: none;
+  }
+}
+.hero {
+  position: relative;
+  z-index: 2;
+  height: 951px;
+  background: #a9c6d8 url("img/hero.jpg") center top / cover no-repeat;
+  color: #fff;
+}
+.hero .side-label {
+  top: 455px;
+}
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 56px;
+}
+.hero__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 160px;
+}
+.hero__text {
+  flex: 0 0 440px;
+  margin-top: 175px;
+  margin-right: -27px;
+}
+.hero__text p {
+  margin: 0;
+  font-size: 13px;
+}
+.hero__title {
+  margin: 0 0 16px -3px;
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 72px;
+}
+.hero__phone {
+  flex: 0 0 auto;
+  width: 923px;
+  margin-right: -166px;
+  margin-left: auto;
+}
+@media (max-width: 1499px) {
+  .hero__text {
+    margin-right: calc(50vw - 778px);
+  }
+  .hero__phone {
+    margin-right: calc(585px - 50vw);
+  }
+}
+@media (max-width: 1199px) {
+  .hero {
+    height: auto;
+    min-height: 640px;
+  }
+  .hero__inner {
+    height: auto;
+    padding-top: 40px;
+  }
+  .hero__row {
+    margin-top: 70px;
+    margin-bottom: -170px;
+  }
+  .hero__text {
+    flex: 1 1 auto;
+    max-width: 440px;
+    margin-top: 90px;
+    margin-right: 20px;
+  }
+  .hero__phone {
+    flex: 0 1 600px;
+    min-width: 0;
+    margin-right: 0;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero__inner {
+    padding-top: 28px;
+  }
+  .hero__row {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 36px;
+    margin-bottom: -100px;
+  }
+  .hero__text {
+    flex: 0 0 auto;
+    max-width: none;
+    margin: 0 0 24px;
+    text-align: left;
+  }
+  .hero__title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .hero__phone {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 420px;
+    margin-right: 0;
+    margin-left: -60px;
+  }
+}
+.logo {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+}
+.logo__ring {
+  margin: 0 0 0 -2px;
+}
+.logo__name {
+  margin-left: 8px;
+  font: italic 900 20px/24px "Merriweather", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+.intro {
+  padding: 107px 0 55px;
+}
+.intro .title {
+  margin-bottom: 25px;
+}
+.intro__inner {
+  display: flex;
+  justify-content: space-between;
+}
+.intro__col {
+  flex: 0 0 570px;
+}
+.intro__col--second {
+  flex-basis: 575px;
+  margin-top: 165px;
+}
+@media (max-width: 1199px) {
+  .intro {
+    padding-top: 220px;
+  }
+  .intro__col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .intro__col--second {
+    margin-top: 0;
+    margin-left: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .intro {
+    padding: 140px 0 40px;
+  }
+  .intro__inner {
+    flex-direction: column;
+  }
+  .intro__col {
+    flex: 0 0 auto;
+  }
+  .intro__col--second {
+    margin-left: 0;
+  }
+}
+.tiles {
+  overflow: hidden;
+}
+.tiles__row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+@media (max-width: 1199px) {
+  .tiles .container {
+    padding: 0;
+  }
+  .tiles__row {
+    width: 100%;
+  }
+}
+@media (max-width: 991px) {
+  .tiles__row {
+    flex-wrap: wrap;
+  }
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 400px;
+  height: 278px;
+  padding: 46px 43px 53px;
+  background-color: #091e28;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+}
+.tile--wide {
+  flex: 0 0 800px;
+}
+.tile--pink {
+  background-color: #f5989d;
+}
+.tile--violet {
+  background-color: #615f7d;
+}
+.tile--purple {
+  background-color: #bd8cbf;
+}
+.tile--green {
+  background-color: #82ca9c;
+}
+.tile--clients {
+  background-image: url("img/tile-clients.jpg");
+}
+.tile--signup {
+  background-image: url("img/tile-signup.jpg");
+}
+.tile--start {
+  background-image: url("img/tile-start.jpg");
+}
+.tile__title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 36px;
+}
+.tile__text {
+  max-width: 305px;
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+.tile--wide .tile__text {
+  max-width: 440px;
+}
+.tile .more {
+  margin-top: auto;
+}
+.tile__heart {
+  position: absolute;
+  right: 43px;
+  bottom: 43px;
+}
+@media (max-width: 1199px) {
+  .tile {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 278px;
+    padding: 36px 28px 40px;
+  }
+  .tile--wide {
+    flex-grow: 2;
+  }
+  .tile__title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .tile__heart {
+    right: 28px;
+    bottom: 28px;
+  }
+}
+@media (max-width: 991px) {
+  .tile {
+    flex: 1 1 50%;
+    padding: 36px 30px 40px;
+  }
+  .tile--wide {
+    flex-basis: 100%;
+  }
+  .tile--wide.tile--start {
+    flex-basis: 50%;
+  }
+  .tile--green {
+    flex-basis: 50%;
+  }
+  .tile__heart {
+    right: 30px;
+    bottom: 30px;
+  }
+}
+@media (max-width: 575px) {
+  .tile {
+    flex-basis: 100%;
+    height: auto;
+    min-height: 278px;
+  }
+  .tile--wide.tile--start,
+  .tile--green {
+    flex-basis: 100%;
+  }
+}
+.details {
+  position: relative;
+  padding: 90px 0 132px;
+}
+.details .side-label {
+  top: 101px;
+}
+.details__cols {
+  display: flex;
+  flex-wrap: wrap;
+}
+.details__col {
+  flex: 0 0 270px;
+  margin-right: 30px;
+}
+.details__col:last-child {
+  margin-right: 0;
+}
+.details__col .subtitle {
+  margin-bottom: 16px;
+}
+@media (max-width: 1199px) {
+  .details__col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 991px) {
+  .details {
+    padding: 70px 0 60px;
+  }
+  .details__col {
+    flex: 0 0 calc(50% - 15px);
+  }
+  .details__col:nth-child(2n) {
+    margin-right: 0;
+  }
+}
+@media (max-width: 767px) {
+  .details__col {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+}
+.power {
+  display: flex;
+  align-items: flex-end;
+  height: 873px;
+  background: #1a3a3c url("img/power.jpg") center / cover no-repeat;
+  color: #fff;
+}
+.power__inner {
+  padding-bottom: 131px;
+}
+.power__inner p {
+  max-width: 440px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.power__title {
+  margin: 0 0 24px;
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 72px;
+}
+@media (max-width: 1199px) {
+  .power {
+    height: 700px;
+  }
+  .power__inner {
+    padding-bottom: 90px;
+  }
+}
+@media (max-width: 767px) {
+  .power {
+    height: 560px;
+  }
+  .power__inner {
+    padding-bottom: 50px;
+  }
+  .power__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+.reasons {
+  position: relative;
+  padding: 118px 0 137px;
+  background: #82ca9c;
+  color: #fff;
+}
+.reasons .side-label {
+  top: 129px;
+}
+.reasons__cols {
+  display: flex;
+  flex-wrap: wrap;
+}
+.reasons__col {
+  flex: 0 0 370px;
+  margin-right: 30px;
+}
+.reasons__col:last-child {
+  margin-right: 0;
+}
+.reasons__col .subtitle {
+  margin-bottom: 17px;
+  color: #fff;
+}
+@media (max-width: 1199px) {
+  .reasons__col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 991px) {
+  .reasons {
+    padding: 70px 0 50px;
+  }
+}
+@media (max-width: 767px) {
+  .reasons__col {
+    flex: 0 0 100%;
+    margin-right: 0;
+  }
+}
+.plans {
+  position: relative;
+  padding: 103px 0 145px;
+  background: #f6f7fa;
+}
+.plans .side-label {
+  top: 151px;
+  left: 70px;
+}
+.plans__inner {
+  display: flex;
+  justify-content: space-between;
+}
+@media (max-width: 991px) {
+  .plans {
+    padding: 60px 0 70px;
+  }
+}
+@media (max-width: 767px) {
+  .plans__inner {
+    flex-direction: column;
+  }
+}
+.plan {
+  flex: 0 0 570px;
+  height: 380px;
+  padding: 46px 53px 0;
+}
+.plan:first-child {
+  padding-left: 60px;
+}
+.plan--featured {
+  background: #fff;
+}
+.plan p {
+  max-width: 413px;
+  margin: 10px 0 22px;
+  color: #8197a7;
+  line-height: 25px;
+}
+.plan--featured p {
+  max-width: 430px;
+}
+.plan p.plan__platforms {
+  margin: 19px 0 0;
+}
+.plan__platforms amp-img + amp-img {
+  margin-left: 16px;
+}
+.plan__tag {
+  display: inline-block;
+  padding: 0 17px;
+  border-radius: 3px;
+  background: #e1e1e1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.plan__tag--featured {
+  padding: 0 13px;
+  background: #bd8cbf;
+  font-weight: 700;
+}
+.plan__title {
+  margin: 15px 0 0;
+  color: #2e3b4e;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 40px;
+}
+@media (max-width: 1199px) {
+  .plan {
+    flex: 0 1 calc(50% - 15px);
+    min-width: 0;
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+  .plan:first-child {
+    padding-left: 30px;
+  }
+}
+@media (max-width: 767px) {
+  .plan {
+    flex: 0 0 auto;
+    height: auto;
+    padding-bottom: 40px;
+  }
+}
+.button {
+  display: inline-block;
+  width: 151px;
+  height: 47px;
+  border-radius: 2px;
+  background: #82ca9c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 47px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.button:hover,
+.button:focus {
+  background: #65be85;
+}
+.footer {
+  padding: 122px 0 151px;
+  background: #192431;
+  color: #f6f7fa;
+  font-size: 13px;
+}
+.footer p {
+  margin: 0;
+}
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+}
+.footer__left {
+  flex: 0 0 570px;
+}
+.footer__right {
+  flex: 0 0 470px;
+}
+.footer__title {
+  margin: 0 0 14px;
+  color: #f6f7fa;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.footer__left .footer__title + p {
+  margin-bottom: 65px;
+}
+.footer__nav {
+  display: flex;
+}
+.footer__col {
+  flex: 0 0 200px;
+}
+.footer__col:last-child {
+  flex: 0 1 auto;
+}
+.footer__col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__col a {
+  color: #f6f7fa;
+}
+.footer__col a:hover,
+.footer__col a:focus {
+  text-decoration: underline;
+}
+.footer__right .footer__title {
+  margin-bottom: 22px;
+}
+.footer__note {
+  margin-top: 14px;
+  color: #576979;
+  font-size: 12px;
+  line-height: 18px;
+}
+@media (max-width: 1199px) {
+  .footer__left {
+    flex: 1 1 auto;
+    margin-right: 40px;
+  }
+  .footer__right {
+    flex: 0 1 400px;
+  }
+}
+@media (max-width: 991px) {
+  .footer {
+    padding: 70px 0 70px;
+  }
+  .footer__inner {
+    flex-direction: column;
+  }
+  .footer__left {
+    flex: 0 0 auto;
+    margin: 0 0 50px;
+  }
+  .footer__right {
+    flex: 0 0 auto;
+    max-width: 470px;
+  }
+}
+@media (max-width: 767px) {
+  .footer__nav {
+    flex-wrap: wrap;
+  }
+  .footer__col {
+    flex: 0 0 50%;
+    margin-bottom: 24px;
+  }
+}
+.subscribe {
+  display: flex;
+  height: 58px;
+}
+.subscribe__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: #f6f7fa;
+  color: #2e3b4e;
+  font: 14px "Open Sans", Arial, Helvetica, sans-serif;
+}
+.subscribe__button {
+  flex: 0 0 70px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #82ca9c;
+  cursor: pointer;
+}
+.subscribe__button:hover,
+.subscribe__button:focus {
+  background: #65be85;
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="container hero__inner">
+    <a class="logo" href="#top">
+      <amp-img class="logo__ring" src="img/logo-ring.png" width="45" height="45" layout="fixed" alt=""></amp-img>
+      <span class="logo__name">take</span>
+    </a>
+    <div class="hero__row">
+      <div class="hero__text">
+        <h1 class="hero__title">Picture perfect</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div class="hero__phone"><amp-img src="img/phone.png" width="923" height="948" layout="responsive" alt="Smartphone running the Take app with a photo of a woman holding a baby"></amp-img></div>
+    </div>
+  </div>
+  <p class="side-label side-label--light" aria-hidden="true"><span class="side-label__muted">Perfect</span><span>takpapp.com</span></p>
+</header>
+
+<main>
+
+  <section class="intro">
+    <div class="container intro__inner">
+      <div class="intro__col intro__col--first">
+        <h2 class="title">Start something new</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+        <p>eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem.</p>
+      </div>
+      <div class="intro__col intro__col--second">
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+        <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tiles">
+    <h2 class="visually-hidden">Highlights</h2>
+    <div class="container">
+      <ul class="tiles__row">
+        <li class="tile tile--pink">
+          <h3 class="tile__title">Design quality</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Find Out more <span class="more__arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="tile tile--violet">
+          <h3 class="tile__title">Built to last</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Find Out more <span class="more__arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="tile tile--clients">
+          <h3 class="tile__title">Our clients</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Get insights <span class="more__arrow" aria-hidden="true"></span></a>
+          <svg class="tile__heart" width="18" height="17" viewBox="0 0 18 17" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M9 16 2.3 9.4C.5 7.6.5 4.7 2.3 3a4.6 4.6 0 0 1 6.4 0L9 3.4l.3-.4a4.6 4.6 0 0 1 6.4 0c1.8 1.7 1.8 4.6 0 6.4z"/></svg>
+        </li>
+        <li class="tile tile--purple">
+          <h3 class="tile__title">How to shoo great</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Find Out more <span class="more__arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+      <ul class="tiles__row">
+        <li class="tile tile--wide tile--signup">
+          <h3 class="tile__title">Sign up &amp; see why</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Get Started Now <span class="more__arrow" aria-hidden="true"></span></a>
+          <svg class="tile__heart" width="18" height="17" viewBox="0 0 18 17" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M9 16 2.3 9.4C.5 7.6.5 4.7 2.3 3a4.6 4.6 0 0 1 6.4 0L9 3.4l.3-.4a4.6 4.6 0 0 1 6.4 0c1.8 1.7 1.8 4.6 0 6.4z"/></svg>
+        </li>
+        <li class="tile tile--green">
+          <h3 class="tile__title">Perfect pictures</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Find Out more <span class="more__arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="tile tile--wide tile--start">
+          <h3 class="tile__title">STart somthing new</h3>
+          <p class="tile__text">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut adipisicing .</p>
+          <a class="more" href="#">Get Started Now <span class="more__arrow" aria-hidden="true"></span></a>
+          <svg class="tile__heart" width="18" height="17" viewBox="0 0 18 17" fill="none" stroke="#fff" stroke-width="1.3" aria-hidden="true" focusable="false"><path d="M9 16 2.3 9.4C.5 7.6.5 4.7 2.3 3a4.6 4.6 0 0 1 6.4 0L9 3.4l.3-.4a4.6 4.6 0 0 1 6.4 0c1.8 1.7 1.8 4.6 0 6.4z"/></svg>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="container">
+      <h2 class="title">A look at the details</h2>
+      <div class="details__cols">
+        <div class="details__col">
+          <h3 class="subtitle">Web based</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="details__col">
+          <h3 class="subtitle">Performance</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="details__col">
+          <h3 class="subtitle">Clultral</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="details__col">
+          <h3 class="subtitle">Sustainability</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+      </div>
+    </div>
+    <p class="side-label side-label--grey" aria-hidden="true"><span>takpapp.com</span></p>
+  </section>
+
+  <section class="power">
+    <div class="container power__inner">
+      <h2 class="power__title">More power <br>behind every pixel.</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <a class="more" href="#">See the options <span class="more__arrow" aria-hidden="true"></span></a>
+    </div>
+  </section>
+
+  <section class="reasons">
+    <div class="container">
+      <h2 class="title title--light">Reasons to get onboard</h2>
+      <div class="reasons__cols">
+        <div class="reasons__col">
+          <h3 class="subtitle">Web based</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="reasons__col">
+          <h3 class="subtitle">Team login</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+        <div class="reasons__col">
+          <h3 class="subtitle">Great Support</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </div>
+      </div>
+    </div>
+    <p class="side-label side-label--light" aria-hidden="true"><span>takpapp.com</span></p>
+  </section>
+
+  <section class="plans">
+    <h2 class="visually-hidden">Plans and pricing</h2>
+    <div class="container plans__inner">
+      <article class="plan">
+        <span class="plan__tag">Legacy</span>
+        <h3 class="plan__title">Go it solo</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco</p>
+        <a class="button" href="#">Buy now $9</a>
+        <p class="plan__platforms">
+          <amp-img src="img/icon-apple.png" width="20" height="23" layout="fixed" alt="Mac"></amp-img>
+          <amp-img src="img/icon-windows.png" width="24" height="23" layout="fixed" alt="Windows"></amp-img>
+        </p>
+      </article>
+      <article class="plan plan--featured">
+        <span class="plan__tag plan__tag--featured">Most Popular</span>
+        <h3 class="plan__title">Team Plan</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris</p>
+        <a class="button" href="#">Buy now $18</a>
+        <p class="plan__platforms">
+          <amp-img src="img/icon-apple.png" width="20" height="23" layout="fixed" alt="Mac"></amp-img>
+          <amp-img src="img/icon-windows.png" width="24" height="23" layout="fixed" alt="Windows"></amp-img>
+        </p>
+      </article>
+    </div>
+    <p class="side-label side-label--grey" aria-hidden="true"><span>takpapp.com</span></p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <h2 class="footer__title">Get in touch</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <div class="footer__col">
+          <h3 class="footer__title">Resources</h3>
+          <ul>
+            <li><a href="#">Tour</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="#">Pricing and Plans</a></li>
+            <li><a href="#">New Features</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">Features</h3>
+          <ul>
+            <li><a href="#">Tour</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="#">Pricing and Plans</a></li>
+            <li><a href="#">New Features</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__title">How To&rsquo;s</h3>
+          <ul>
+            <li><a href="#">Tour</a></li>
+            <li><a href="#">Customers</a></li>
+            <li><a href="#">Pricing and Plans</a></li>
+            <li><a href="#">New Features</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__right">
+      <h2 class="footer__title">Stay in touch</h2>
+      <form class="subscribe" method="get" action="https://example.com/subscribe" target="_top">
+        <label class="visually-hidden" for="subscribe-email">Your e-mail</label>
+        <input class="subscribe__input" type="email" id="subscribe-email" name="email" autocomplete="email" required>
+        <button class="subscribe__button" type="submit" aria-label="Subscribe"><amp-img src="img/icon-check.png" width="24" height="18" layout="fixed" alt=""></amp-img></button>
+      </form>
+      <p class="footer__note">We don&rsquo;t send spam. Actually, who are we kiding, we&rsquo;ll spam <br>the shit out of you&rsquo;r inbox</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
